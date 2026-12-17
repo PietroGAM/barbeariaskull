@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbearia Skull | Estilo, Precisão e Tradição na Vila Clementino</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts: Oswald (títulos clássicos de barbearia) & Inter (leitura limpa) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Oswald', 'sans-serif'],
+                    },
+                    colors: {
+                        skull: {
+                            black: '#FFFFFF',
+                            dark: '#F4F5F7',
+                            card: '#FFFFFF',
+                            border: '#E2E8F0',
+                            light: '#1E293B',
+                            white: '#0F172A',
+                            muted: '#64748B',
+                            red: '#C81E1E',
+                            blue: '#1E3A8A'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Estilo customizado para o carrossel contínuo infinito */
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .marquee-wrapper {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            /* Máscara de degradê nas bordas para um visual mais sofisticado */
+            -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+            mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+        }
+
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 65s linear infinite;
+            will-change: transform;
+        }
+
+        /* Pausa suave quando o usuário passa o mouse em cima */
+        .marquee-wrapper:hover .marquee-track,
+        .marquee-track:hover {
+            animation-play-state: paused;
+        }
+
+        /* Animação do Barber Pole (faixa giratória clássica azul, branco e vermelho) */
+        @keyframes barber-pole-move {
+            0% {
+                background-position: 0 0;
+            }
+            100% {
+                background-position: 64px 0;
+            }
+        }
+
+        .barber-stripe {
+            height: 6px;
+            background: repeating-linear-gradient(
+                -45deg,
+                #C81E1E,
+                #C81E1E 16px,
+                #FFFFFF 16px,
+                #FFFFFF 32px,
+                #1E3A8A 32px,
+                #1E3A8A 48px,
+                #FFFFFF 48px,
+                #FFFFFF 64px
+            );
+            background-size: 64px 64px;
+            animation: barber-pole-move 2.5s linear infinite;
+        }
+
+        /* Fundo texturizado sutil claro para o Hero */
+        .hero-bg {
+            background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.90), rgba(244, 245, 247, 0.96)), 
+                              url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+        }
+    </style>
+</head>
+<body class="bg-skull-black text-skull-light font-sans antialiased selection:bg-skull-blue selection:text-white">
+
+    <!-- Faixa Decorativa Clássica de Barbearia (Barber Pole Animado) -->
+    <div class="barber-stripe w-full fixed top-0 left-0 z-50"></div>
+
+    <!-- Header / Navegação -->
+    <header class="fixed top-[6px] left-0 w-full z-40 bg-white/95 backdrop-blur-md border-b border-skull-border transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#inicio" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-skull-blue text-white flex items-center justify-center border-2 border-skull-red shadow-sm group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-skull text-xl"></i>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-bold text-2xl tracking-wider text-skull-white uppercase">Barbearia Skull</span>
+                        <span class="text-[10px] tracking-[0.28em] text-skull-red font-semibold uppercase mt-0.5">Vila Clementino • SP</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#sobre" class="text-sm font-semibold text-skull-muted hover:text-skull-blue transition-colors uppercase tracking-wider">Sobre</a>
+                    <a href="#servicos" class="text-sm font-semibold text-skull-muted hover:text-skull-blue transition-colors uppercase tracking-wider">Serviços</a>
+                    <a href="#diferenciais" class="text-sm font-semibold text-skull-muted hover:text-skull-blue transition-colors uppercase tracking-wider">Diferenciais</a>
+                    <a href="#depoimentos" class="text-sm font-semibold text-skull-muted hover:text-skull-blue transition-colors uppercase tracking-wider">Avaliações</a>
+                    <a href="#localizacao" class="text-sm font-semibold text-skull-muted hover:text-skull-blue transition-colors uppercase tracking-wider">Localização</a>
+                </nav>
+
+                <!-- Botão CTA WhatsApp Desktop -->
+                <div class="hidden md:flex items-center">
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Vim pelo site e gostaria de agendar um horário com o Luan." 
+                       class="wa-link inline-flex items-center gap-2.5 bg-skull-red text-white hover:bg-red-800 px-5 py-2.5 rounded-lg font-display font-semibold tracking-wider uppercase text-sm transition-all shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Agendar Horário</span>
+                    </a>
+                </div>
+
+                <!-- Botão Menu Mobile -->
+                <button id="mobile-menu-btn" aria-label="Abrir menu" class="md:hidden p-2.5 rounded-lg border border-skull-border text-skull-white hover:bg-skull-dark transition-colors">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-skull-border px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#sobre" class="mobile-nav-link block py-2.5 text-base font-medium text-skull-light hover:text-skull-blue border-b border-skull-border/60">Sobre</a>
+            <a href="#servicos" class="mobile-nav-link block py-2.5 text-base font-medium text-skull-light hover:text-skull-blue border-b border-skull-border/60">Serviços</a>
+            <a href="#diferenciais" class="mobile-nav-link block py-2.5 text-base font-medium text-skull-light hover:text-skull-blue border-b border-skull-border/60">Diferenciais</a>
+            <a href="#depoimentos" class="mobile-nav-link block py-2.5 text-base font-medium text-skull-light hover:text-skull-blue border-b border-skull-border/60">Avaliações (5,0 ★)</a>
+            <a href="#localizacao" class="mobile-nav-link block py-2.5 text-base font-medium text-skull-light hover:text-skull-blue border-b border-skull-border/60">Localização e Horários</a>
+            <a href="#" data-wa-msg="Olá, Barbearia Skull! Acessei o site pelo celular e gostaria de agendar um horário." 
+               class="wa-link mt-3 w-full inline-flex items-center justify-center gap-2 bg-skull-red text-white px-5 py-3.5 rounded-lg font-display font-bold tracking-wider uppercase text-sm">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Agendar pelo WhatsApp</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Seção HERO -->
+    <section id="inicio" class="hero-bg relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <!-- Selo Nota 5.0 no Google -->
+            <div class="inline-flex items-center gap-2.5 bg-white border border-skull-border px-4 py-2 rounded-full mb-8 shadow-sm">
+                <div class="flex text-skull-red text-xs gap-0.5">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+                <span class="text-xs sm:text-sm font-semibold text-skull-white tracking-wide">5,0 no Google • 78 avaliações reais</span>
+            </div>
+
+            <!-- Título Principal -->
+            <h1 class="font-display font-bold text-5xl sm:text-6xl md:text-7xl lg:text-8xl text-skull-white uppercase tracking-tight leading-[1.05] mb-6">
+                Precisão na Navalha.<br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-skull-blue via-slate-700 to-skull-red">Respeito ao Seu Estilo.</span>
+            </h1>
+
+            <!-- Subtítulo -->
+            <p class="max-w-2xl mx-auto text-base sm:text-lg md:text-xl text-skull-muted font-normal leading-relaxed mb-10">
+                A melhor barbearia da Vila Clementino. Ambiente climatizado, atendimento pontual com o barbeiro Luan e acabamento impecável em corte, degradê e barba.
+            </p>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#" data-wa-msg="Olá, Luan! Vim pelo site da Barbearia Skull e quero agendar meu corte/barba." 
+                   class="wa-link w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-skull-blue text-white hover:bg-blue-900 px-8 py-4 rounded-lg font-display font-bold text-base uppercase tracking-wider transition-all shadow-lg">
+                    <i class="fa-brands fa-whatsapp text-xl"></i>
+                    <span>Agendar Agora</span>
+                </a>
+                <a href="#servicos" 
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white border-2 border-skull-blue text-skull-blue hover:bg-skull-blue hover:text-white px-8 py-4 rounded-lg font-display font-semibold text-base uppercase tracking-wider transition-all">
+                    <span>Ver Serviços</span>
+                    <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
+            </div>
+
+            <!-- Badges Rápidas -->
+            <div class="mt-14 pt-8 border-t border-slate-300/70 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-xs sm:text-sm text-skull-light uppercase tracking-widest font-semibold">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-snowflake text-skull-blue"></i> Climatizado</div>
+                <div class="flex items-center gap-2"><i class="fa-regular fa-clock text-skull-red"></i> Horário Marcado</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-credit-card text-skull-blue"></i> Cartão e NFC</div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-child text-skull-red"></i> Bom para Crianças</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção SOBRE -->
+    <section id="sobre" class="py-20 sm:py-28 bg-skull-dark border-t border-skull-border px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <!-- Coluna Visual -->
+                <div class="lg:col-span-5 relative">
+                    <div class="relative rounded-2xl overflow-hidden border border-skull-border bg-white p-2 shadow-md">
+                        <img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?auto=format&fit=crop&w=900&q=80" 
+                             onerror="this.onerror=null;this.src='https://placehold.co/600x750/1E3A8A/FFFFFF?text=Barbearia+Skull';"
+                             alt="Interior e atendimento da Barbearia Skull" 
+                             class="w-full h-[420px] sm:h-[480px] object-cover rounded-xl transition-all duration-700">
+                    </div>
+                    <!-- Card Flutuante -->
+                    <div class="absolute -bottom-6 -right-4 sm:right-6 bg-skull-blue text-white px-6 py-4 rounded-xl shadow-2xl border-2 border-white max-w-[230px]">
+                        <div class="flex items-center gap-1 text-red-300 text-sm mb-1">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p class="font-display font-bold text-2xl leading-none">5,0 / 5,0</p>
+                        <p class="text-xs font-medium text-blue-100 mt-1">Nota máxima em 78 avaliações no Google</p>
+                    </div>
+                </div>
+
+                <!-- Coluna Texto -->
+                <div class="lg:col-span-7">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-[3px] bg-skull-red rounded"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-skull-blue">Sobre a Barbearia</span>
+                    </div>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl text-skull-white uppercase tracking-tight mb-6">
+                        Excelência, Organização e Atendimento de Verdade
+                    </h2>
+                    <p class="text-skull-muted text-base sm:text-lg leading-relaxed mb-5">
+                        Localizada na <strong class="text-skull-white font-semibold">Rua Pedro de Toledo, 957, na Vila Clementino</strong>, a <strong class="text-skull-white font-semibold">Barbearia Skull</strong> nasceu com um propósito claro: oferecer uma experiência de alto padrão, onde cada cliente é atendido com pontualidade, respeito e perfeccionismo.
+                    </p>
+                    <p class="text-skull-muted text-base sm:text-lg leading-relaxed mb-8">
+                        À frente da cadeira, o profissional <strong class="text-skull-white font-semibold">Luan</strong> combina técnica apurada para diferentes tipos de cabelo, barba e formato de rosto com um ambiente sempre higienizado, climatizado, com boa música, TV e bancos confortáveis.
+                    </p>
+
+                    <!-- Estatísticas em linha -->
+                    <div class="grid grid-cols-3 gap-4 sm:gap-6 py-6 border-y border-slate-300 mb-8">
+                        <div>
+                            <p class="font-display font-bold text-3xl sm:text-4xl text-skull-blue">5,0</p>
+                            <p class="text-xs text-skull-muted uppercase tracking-wider mt-1 font-semibold">Avaliação Google</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-3xl sm:text-4xl text-skull-red">78+</p>
+                            <p class="text-xs text-skull-muted uppercase tracking-wider mt-1 font-semibold">Clientes Avaliando</p>
+                        </div>
+                        <div>
+                            <p class="font-display font-bold text-3xl sm:text-4xl text-skull-blue">100%</p>
+                            <p class="text-xs text-skull-muted uppercase tracking-wider mt-1 font-semibold">Foco no Detalhe</p>
+                        </div>
+                    </div>
+
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de saber mais sobre os horários disponíveis nesta semana." 
+                       class="wa-link inline-flex items-center gap-3 bg-skull-red text-white hover:bg-red-800 px-7 py-3.5 rounded-lg font-display font-bold uppercase tracking-wider text-sm transition-all shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Falar com o Luan</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção SERVIÇOS -->
+    <section id="servicos" class="py-20 sm:py-28 bg-skull-black border-t border-skull-border px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <!-- Cabeçalho da Seção -->
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <div class="inline-flex items-center gap-3 mb-4">
+                    <span class="w-8 h-[3px] bg-skull-blue rounded"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skull-red">Nossos Serviços</span>
+                    <span class="w-8 h-[3px] bg-skull-blue rounded"></span>
+                </div>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-skull-white uppercase tracking-tight mb-4">
+                    Menu de Serviços
+                </h2>
+                <p class="text-skull-muted text-base sm:text-lg">
+                    Trabalhamos com técnicas clássicas e modernas para valorizar o seu visual. Valores compatíveis e preço justo (média de R$ 80–100 no combo cabelo + barba).
+                </p>
+            </div>
+
+            <!-- Grid de Serviços -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-skull-card border border-skull-border hover:border-skull-blue rounded-xl p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md group">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 text-skull-blue flex items-center justify-center mb-6 group-hover:bg-skull-blue group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-scissors text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-skull-white uppercase tracking-wide mb-2">Corte de Cabelo & Degradê</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed mb-6">
+                            Corte personalizado na tesoura, máquina ou degradê com acabamento impecável na navalha, respeitando o formato do seu rosto.
+                        </p>
+                    </div>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de agendar um Corte de Cabelo / Degradê." 
+                       class="wa-link w-full inline-flex items-center justify-center gap-2 border-2 border-skull-blue text-skull-blue hover:bg-skull-blue hover:text-white py-3 rounded-lg text-xs font-display font-bold uppercase tracking-widest transition-all">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Corte
+                    </a>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-skull-card border border-skull-border hover:border-skull-red rounded-xl p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md group">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-red-50 text-skull-red flex items-center justify-center mb-6 group-hover:bg-skull-red group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-user-tie text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-skull-white uppercase tracking-wide mb-2">Barba & Toalha Quente</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed mb-6">
+                            Aparação, manutenção e alinhamento completo da barba com navalha e toalha quente para relaxar e abrir os poros.
+                        </p>
+                    </div>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de agendar um serviço de Barba / Toalha Quente." 
+                       class="wa-link w-full inline-flex items-center justify-center gap-2 border-2 border-skull-red text-skull-red hover:bg-skull-red hover:text-white py-3 rounded-lg text-xs font-display font-bold uppercase tracking-widest transition-all">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Barba
+                    </a>
+                </div>
+
+                <!-- Card 3 (Destaque Combo) -->
+                <div class="bg-skull-blue text-white border-2 border-skull-blue rounded-xl p-7 flex flex-col justify-between shadow-xl relative overflow-hidden">
+                    <div class="absolute top-4 right-4 bg-skull-red text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded shadow">
+                        Mais Pedido
+                    </div>
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-white text-skull-blue flex items-center justify-center mb-6">
+                            <i class="fa-solid fa-crown text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase tracking-wide mb-2">Combo Cabelo + Barba</h3>
+                        <p class="text-blue-100 text-sm leading-relaxed mb-6">
+                            A experiência completa da Barbearia Skull. Corte de cabelo (tesoura ou degradê) combinado com manutenção de barba e acabamento na navalha.
+                        </p>
+                    </div>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de agendar o Combo Cabelo + Barba." 
+                       class="wa-link w-full inline-flex items-center justify-center gap-2 bg-skull-red hover:bg-red-700 text-white py-3 rounded-lg text-xs font-display font-bold uppercase tracking-widest transition-all shadow">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Combo
+                    </a>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-skull-card border border-skull-border hover:border-skull-blue rounded-xl p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md group">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 text-skull-blue flex items-center justify-center mb-6 group-hover:bg-skull-blue group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-feather-pointed text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-skull-white uppercase tracking-wide mb-2">Corte com Tesoura</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed mb-6">
+                            Ideal para quem prefere um visual clássico ou cabelos mais longos, com caimento natural e atenção total aos detalhes.
+                        </p>
+                    </div>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de agendar um Corte com Tesoura." 
+                       class="wa-link w-full inline-flex items-center justify-center gap-2 border-2 border-skull-blue text-skull-blue hover:bg-skull-blue hover:text-white py-3 rounded-lg text-xs font-display font-bold uppercase tracking-widest transition-all">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Tesoura
+                    </a>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="bg-skull-card border border-skull-border hover:border-skull-red rounded-xl p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md group">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-red-50 text-skull-red flex items-center justify-center mb-6 group-hover:bg-skull-red group-hover:text-white transition-colors">
+                            <i class="fa-regular fa-eye text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-skull-white uppercase tracking-wide mb-2">Sobrancelha</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed mb-6">
+                            Limpeza e alinhamento masculino para um olhar mais marcado e harmônico, finalizado com precisão na navalha ou cera.
+                        </p>
+                    </div>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de agendar o serviço de Sobrancelha." 
+                       class="wa-link w-full inline-flex items-center justify-center gap-2 border-2 border-skull-red text-skull-red hover:bg-skull-red hover:text-white py-3 rounded-lg text-xs font-display font-bold uppercase tracking-widest transition-all">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Sobrancelha
+                    </a>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="bg-skull-card border border-skull-border hover:border-skull-blue rounded-xl p-7 flex flex-col justify-between transition-all duration-300 shadow-sm hover:shadow-md group">
+                    <div>
+                        <div class="w-12 h-12 rounded-lg bg-blue-50 text-skull-blue flex items-center justify-center mb-6 group-hover:bg-skull-blue group-hover:text-white transition-colors">
+                            <i class="fa-solid fa-child-reaching text-xl"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-2xl text-skull-white uppercase tracking-wide mb-2">Corte Infantil</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed mb-6">
+                            Atendimento paciente, educado e ambiente familiar preparado para receber crianças com todo conforto e segurança.
+                        </p>
+                    </div>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de agendar um Corte Infantil." 
+                       class="wa-link w-full inline-flex items-center justify-center gap-2 border-2 border-skull-blue text-skull-blue hover:bg-skull-blue hover:text-white py-3 rounded-lg text-xs font-display font-bold uppercase tracking-widest transition-all">
+                        <i class="fa-brands fa-whatsapp"></i> Agendar Infantil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção DIFERENCIAIS -->
+    <section id="diferenciais" class="py-20 sm:py-28 bg-skull-dark border-t border-skull-border px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                <div class="lg:col-span-4 lg:sticky lg:top-28">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-[3px] bg-skull-red rounded"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-skull-blue">Por que escolher a Skull?</span>
+                    </div>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl text-skull-white uppercase tracking-tight mb-5">
+                        Nossos Diferenciais
+                    </h2>
+                    <p class="text-skull-muted text-base leading-relaxed mb-8">
+                        Cada detalhe da nossa barbearia foi pensado para entregar conforto, agilidade e um resultado acima da média na região da Vila Clementino.
+                    </p>
+                    <a href="#" data-wa-msg="Olá, Barbearia Skull! Quero conhecer a barbearia e agendar um horário." 
+                       class="wa-link inline-flex items-center gap-2.5 bg-skull-blue text-white hover:bg-blue-900 px-6 py-3.5 rounded-lg font-display font-bold uppercase tracking-wider text-sm transition-all shadow-md">
+                        <i class="fa-brands fa-whatsapp text-lg"></i>
+                        <span>Marcar Horário</span>
+                    </a>
+                </div>
+
+                <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-skull-card border border-skull-border p-6 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-snowflake text-2xl text-skull-blue mb-4"></i>
+                        <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-2">Ambiente Climatizado</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed">Ar-condicionado perfeito, boa acústica, música ambiente agradável, TV e bancos de espera confortáveis.</p>
+                    </div>
+
+                    <div class="bg-skull-card border border-skull-border p-6 rounded-xl shadow-sm">
+                        <i class="fa-regular fa-clock text-2xl text-skull-red mb-4"></i>
+                        <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-2">Pontualidade & Agilidade</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed">Recomendamos marcar hora para garantir atendimento rápido, sem filas e com respeito total ao seu agendamento.</p>
+                    </div>
+
+                    <div class="bg-skull-card border border-skull-border p-6 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-spray-can-sparkles text-2xl text-skull-blue mb-4"></i>
+                        <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-2">Espaço Higienizado</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed">Organização impecável e protocolos rigorosos de limpeza em todos os equipamentos e bancadas.</p>
+                    </div>
+
+                    <div class="bg-skull-card border border-skull-border p-6 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-award text-2xl text-skull-red mb-4"></i>
+                        <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-2">Profissional Perfeccionista</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed">Luan entende de diferentes tipos de cabelo, barba e rosto, sempre disposto a realizar retoques a pedido.</p>
+                    </div>
+
+                    <div class="bg-skull-card border border-skull-border p-6 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-credit-card text-2xl text-skull-blue mb-4"></i>
+                        <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-2">Pagamento Facilitado</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed">Aceitamos cartão de crédito, cartão de débito e pagamentos por aproximação (NFC).</p>
+                    </div>
+
+                    <div class="bg-skull-card border border-skull-border p-6 rounded-xl shadow-sm">
+                        <i class="fa-solid fa-location-dot text-2xl text-skull-red mb-4"></i>
+                        <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-2">Fácil Acesso & Comodidades</h3>
+                        <p class="text-skull-muted text-sm leading-relaxed">Localização privilegiada na Vila Clementino, conta com banheiro e é excelente para ir com crianças.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção DEPOIMENTOS (Carrossel lento e contínuo com as 10 avaliações reais) -->
+    <section id="depoimentos" class="py-20 sm:py-28 bg-skull-black border-t border-skull-border overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="w-10 h-[3px] bg-skull-blue rounded"></span>
+                        <span class="text-xs font-bold uppercase tracking-[0.25em] text-skull-red">Avaliações no Google</span>
+                    </div>
+                    <h2 class="font-display font-bold text-4xl sm:text-5xl text-skull-white uppercase tracking-tight">
+                        O que dizem nossos clientes
+                    </h2>
+                </div>
+                <div class="bg-skull-dark border border-skull-border px-5 py-3.5 rounded-xl flex items-center gap-4 shadow-sm">
+                    <div class="text-right">
+                        <p class="font-display font-bold text-2xl text-skull-white leading-none">5,0</p>
+                        <p class="text-xs text-skull-muted mt-0.5">78 avaliações</p>
+                    </div>
+                    <div class="flex text-skull-red text-sm gap-1">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                </div>
+            </div>
+            <!-- Tags mais citadas pelos clientes -->
+            <div class="flex flex-wrap gap-2 mt-6">
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">ambiente <strong class="text-skull-blue">10</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">preço <strong class="text-skull-blue">8</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">região <strong class="text-skull-blue">6</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">corte <strong class="text-skull-blue">6</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">climatizado <strong class="text-skull-red">5</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">profissional <strong class="text-skull-red">5</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">luan <strong class="text-skull-red">4</strong></span>
+                <span class="text-xs bg-skull-dark border border-skull-border text-skull-muted px-3 py-1.5 rounded-full">atendimento <strong class="text-skull-red">4</strong></span>
+            </div>
+            <p class="text-xs text-skull-muted mt-4 flex items-center gap-2">
+                <i class="fa-regular fa-hand-pointer text-skull-blue"></i> Passe o mouse sobre os depoimentos para pausar a leitura.
+            </p>
+        </div>
+
+        <!-- Carrossel Infinito Contínuo -->
+        <div class="marquee-wrapper py-4">
+            <div id="testimonials-track" class="marquee-track gap-6 px-3">
+                <!-- Os 10 cards serão inseridos e duplicados via JavaScript para loop perfeito -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção LOCALIZAÇÃO E HORÁRIOS -->
+    <section id="localizacao" class="py-20 sm:py-28 bg-skull-dark border-t border-skull-border px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <div class="inline-flex items-center gap-3 mb-4">
+                    <span class="w-8 h-[3px] bg-skull-red rounded"></span>
+                    <span class="text-xs font-bold uppercase tracking-[0.25em] text-skull-blue">Onde Estamos</span>
+                    <span class="w-8 h-[3px] bg-skull-red rounded"></span>
+                </div>
+                <h2 class="font-display font-bold text-4xl sm:text-5xl text-skull-white uppercase tracking-tight">
+                    Localização e Horários
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Informações -->
+                <div class="lg:col-span-5 bg-skull-card border border-skull-border rounded-2xl p-7 sm:p-8 flex flex-col justify-between shadow-sm">
+                    <div>
+                        <div class="flex items-start gap-4 mb-6">
+                            <div class="w-11 h-11 rounded-lg bg-skull-blue text-white flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-1">Endereço</h3>
+                                <p class="text-skull-muted text-sm leading-relaxed">
+                                    Rua Pedro de Toledo, 957<br>
+                                    Vila Clementino, São Paulo - SP<br>
+                                    CEP: 04039-032
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 mb-8">
+                            <div class="w-11 h-11 rounded-lg bg-skull-red text-white flex items-center justify-center shrink-0 mt-1">
+                                <i class="fa-solid fa-phone text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-xl text-skull-white uppercase mb-1">Telefone / WhatsApp</h3>
+                                <a href="#" data-wa-msg="Olá, Barbearia Skull! Peguei o contato pelo site e gostaria de agendar um horário." 
+                                   class="wa-link text-skull-blue hover:underline text-base font-semibold">
+                                    (11) 97669-8836
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-skull-border pt-6">
+                            <h3 class="font-display font-bold text-lg text-skull-white uppercase mb-4 flex items-center gap-2">
+                                <i class="fa-regular fa-clock text-skull-blue"></i> Horário de Funcionamento
+                            </h3>
+                            <ul class="space-y-2.5 text-sm">
+                                <li class="flex justify-between text-skull-muted"><span>Segunda-feira</span><span class="text-skull-white font-semibold">09:00 – 20:00</span></li>
+                                <li class="flex justify-between text-skull-muted"><span>Terça-feira</span><span class="text-skull-white font-semibold">09:00 – 20:00</span></li>
+                                <li class="flex justify-between text-skull-muted"><span>Quarta-feira</span><span class="text-skull-white font-semibold">09:00 – 20:00</span></li>
+                                <li class="flex justify-between text-skull-muted"><span>Quinta-feira</span><span class="text-skull-white font-semibold">09:00 – 20:00</span></li>
+                                <li class="flex justify-between text-skull-muted"><span>Sexta-feira</span><span class="text-skull-white font-semibold">09:00 – 20:00</span></li>
+                                <li class="flex justify-between text-skull-muted"><span>Sábado</span><span class="text-skull-white font-semibold">08:00 – 19:00</span></li>
+                                <li class="flex justify-between text-skull-muted"><span>Domingo</span><span class="text-skull-red font-semibold">Fechado</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                        <a href="#" data-wa-msg="Olá, Barbearia Skull! Gostaria de confirmar a disponibilidade de horário para hoje." 
+                           class="wa-link flex-1 inline-flex items-center justify-center gap-2 bg-skull-red text-white hover:bg-red-800 px-5 py-3.5 rounded-lg font-display font-bold uppercase tracking-wider text-xs transition-all shadow">
+                            <i class="fa-brands fa-whatsapp text-base"></i>
+                            Agendar Agora
+                        </a>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Rua+Pedro+de+Toledo,+957+-+Vila+Clementino,+São+Paulo+-+SP,+04039-032" 
+                           target="_blank" rel="noopener noreferrer"
+                           class="flex-1 inline-flex items-center justify-center gap-2 border-2 border-skull-blue text-skull-blue hover:bg-skull-blue hover:text-white px-5 py-3.5 rounded-lg font-display font-bold uppercase tracking-wider text-xs transition-all">
+                            <i class="fa-solid fa-diamond-turn-right"></i>
+                            Traçar Rota
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mapa Google Maps Incorporado -->
+                <div class="lg:col-span-7 rounded-2xl overflow-hidden border border-skull-border min-h-[380px] bg-white shadow-sm">
+                    <iframe 
+                        title="Localização Barbearia Skull"
+                        src="https://www.google.com/maps?q=Rua+Pedro+de+Toledo,+957+-+Vila+Clementino,+S%C3%A3o+Paulo+-+SP,+04039-032&output=embed"
+                        class="w-full h-full min-h-[380px] transition-all duration-500"
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faixa Barber Pole no Rodapé -->
+    <div class="barber-stripe w-full"></div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-skull-border pt-12 pb-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-skull-blue text-white flex items-center justify-center border border-skull-red">
+                    <i class="fa-solid fa-skull text-base"></i>
+                </div>
+                <div>
+                    <p class="font-display font-bold text-lg text-skull-white uppercase leading-none">Barbearia Skull</p>
+                    <p class="text-[11px] text-skull-muted mt-0.5">Rua Pedro de Toledo, 957 • Vila Clementino</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-skull-muted font-semibold uppercase tracking-wider">
+                <a href="#sobre" class="hover:text-skull-blue transition-colors">Sobre</a>
+                <a href="#servicos" class="hover:text-skull-blue transition-colors">Serviços</a>
+                <a href="#diferenciais" class="hover:text-skull-blue transition-colors">Diferenciais</a>
+                <a href="#depoimentos" class="hover:text-skull-blue transition-colors">Avaliações</a>
+                <a href="#localizacao" class="hover:text-skull-blue transition-colors">Localização</a>
+            </div>
+
+            <p class="text-xs text-skull-muted">
+                © <span id="current-year"></span> Barbearia Skull. Todos os direitos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante do WhatsApp -->
+    <a href="#" data-wa-msg="Olá, Barbearia Skull! Vim pelo site e gostaria de agendar um horário." 
+       aria-label="Falar no WhatsApp"
+       class="wa-link fixed bottom-6 right-6 z-50 w-14 h-14 sm:w-16 sm:h-16 bg-skull-red text-white hover:bg-red-800 rounded-full shadow-2xl border-2 border-white flex items-center justify-center transition-transform hover:scale-110 group">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="hidden sm:block absolute right-20 bg-skull-blue text-white text-xs font-display font-bold uppercase tracking-wider px-3 py-1.5 rounded-lg shadow-lg opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+            Agendar no WhatsApp
+        </span>
+    </a>
+
+    <!-- Scripts da Aplicação -->
+    <script>
+        // Número oficial da Barbearia Skull (Brasil +55 11 97669-8836)
+        const WHATSAPP_NUMBER = "5511976698836";
+
+        // Configura TODOS os botões/links de WhatsApp com mensagens automáticas personalizadas
+        function setupWhatsAppLinks() {
+            const links = document.querySelectorAll('.wa-link');
+            links.forEach(link => {
+                const customMessage = link.getAttribute('data-wa-msg') || 
+                    "Olá, Barbearia Skull! Vim pelo site e gostaria de agendar um horário.";
+                const encodedMessage = encodeURIComponent(customMessage);
+                link.setAttribute('href', `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`);
+                link.setAttribute('target', '_blank');
+                link.setAttribute('rel', 'noopener noreferrer');
+            });
+        }
+
+        // Lista completa com as 10 avaliações reais fornecidas
+        const reviews = [
+            {
+                name: "Moacir Lima",
+                meta: "Local Guide · 22 avaliações",
+                time: "4 meses atrás",
+                text: "O melhor lugar para cortar na região sem sombra de dúvidas. Atendimento rápido, fácil e de qualidade. Luan, cara super do bem e ótimo profissional!",
+                service: ""
+            },
+            {
+                name: "Oscar Maldonado",
+                meta: "Local Guide · 11 avaliações",
+                time: "4 meses atrás",
+                text: "O cara é bom demais! Fiz barba e cabelo. Recomendado.",
+                service: "Corte de cabelo, Manutenção de barba • R$ 80–100"
+            },
+            {
+                name: "Guilherme Gouveia",
+                meta: "3 avaliações",
+                time: "6 meses atrás",
+                text: "Luan é educado e excelente profissional. Local é excelente e muito organizado também. Recomendo com certeza!",
+                service: "Corte com tesoura"
+            },
+            {
+                name: "Augusto Moreira",
+                meta: "2 avaliações · 13 fotos",
+                time: "2 anos atrás",
+                text: "Bem localizado e de fácil acesso, com um super ambiente, gerenciado por um grande profissional, ar condicionado, higienizado, tv e muito mais. Eu recomendo! Parabéns pelo espaço meu irmão.",
+                service: ""
+            },
+            {
+                name: "Renan Nunes",
+                meta: "11 avaliações",
+                time: "5 meses atrás",
+                text: "Excelente serviço. Sempre bastante prestativo e pontual.",
+                service: ""
+            },
+            {
+                name: "Guilherme Vaz",
+                meta: "5 avaliações · 1 foto",
+                time: "1 ano atrás",
+                text: "Barbearia extremamente organizada. Barbeiro que realmente sabe o que está fazendo, respeitando a vontade do cliente e disposto a fazer retoques. Agilidade nota 10, climatização perfeita e música boa!",
+                service: "Corte de cabelo"
+            },
+            {
+                name: "Kaue Eduardo",
+                meta: "4 avaliações",
+                time: "1 ano atrás",
+                text: "O ambiente é organizado e confortável. O barbeiro é super educado, um profissional muito bom, e o corte e barba ficaram muito bons. Recomendo para quem não conhece.",
+                service: ""
+            },
+            {
+                name: "Julio Cesar Souza",
+                meta: "Local Guide · 10 avaliações",
+                time: "2 anos atrás",
+                text: "A melhor barbearia da região!! Preço justo e atendimento da melhor qualidade. O Luan é um excelente profissional, corte perfeito. Ambiente agradável, ar-condicionado e visual bem descolado. Top demais!!",
+                service: "Corte degradê, Barba, Sobrancelha, Navalha"
+            },
+            {
+                name: "Alexandre Lopes Rabelo de Morais",
+                meta: "5 avaliações",
+                time: "1 ano atrás",
+                text: "Luan corta muito bem, faz com dedicação e muito perfeccionismo, realmente entende de diferentes tipos de cabelo, barba e rosto. Salão agradável e papo bom!",
+                service: "Corte em degradê, Barbear com toalha quente"
+            },
+            {
+                name: "Jardel Forte barreto",
+                meta: "1 avaliação",
+                time: "3 meses atrás",
+                text: "Melhor da região, recomendo muito!",
+                service: ""
+            }
+        ];
+
+        // Gera o HTML de cada card de depoimento
+        function createReviewCard(review) {
+            const initials = review.name.split(' ').map(n => n[0]).slice(0, 2).join('').toUpperCase();
+            return `
+                <article class="w-[320px] sm:w-[370px] shrink-0 bg-white border border-skull-border hover:border-skull-blue rounded-2xl p-6 flex flex-col justify-between shadow-sm transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex text-skull-red text-xs gap-1">
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <span class="text-[11px] text-skull-muted">${review.time}</span>
+                        </div>
+                        <p class="text-skull-light text-sm leading-relaxed mb-4">"${review.text}"</p>
+                        ${review.service ? `<p class="text-[11px] text-skull-muted border-l-2 border-skull-blue pl-2.5 mb-5">${review.service}</p>` : ''}
+                    </div>
+                    <div class="flex items-center gap-3 pt-4 border-t border-skull-border/60">
+                        <div class="w-10 h-10 rounded-full bg-skull-blue text-white font-display font-bold text-sm flex items-center justify-center shrink-0">
+                            ${initials}
+                        </div>
+                        <div class="overflow-hidden">
+                            <p class="text-sm font-semibold text-skull-white truncate">${review.name}</p>
+                            <p class="text-[11px] text-skull-muted truncate">${review.meta}</p>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        // Renderiza os 10 depoimentos duplicados para garantir loop infinito contínuo sem saltos
+        function renderTestimonials() {
+            const track = document.getElementById('testimonials-track');
+            if (!track) return;
+            const cardsHTML = reviews.map(createReviewCard).join('');
+            track.innerHTML = cardsHTML + cardsHTML;
+        }
+
+        // Controle do menu mobile
+        function setupMobileMenu() {
+            const btn = document.getElementById('mobile-menu-btn');
+            const menu = document.getElementById('mobile-menu');
+            const links = document.querySelectorAll('.mobile-nav-link');
+
+            if (btn && menu) {
+                btn.addEventListener('click', () => {
+                    menu.classList.toggle('hidden');
+                });
+                links.forEach(link => {
+                    link.addEventListener('click', () => {
+                        menu.classList.add('hidden');
+                    });
+                });
+            }
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', () => {
+            setupWhatsAppLinks();
+            renderTestimonials();
+            setupMobileMenu();
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+</html>
